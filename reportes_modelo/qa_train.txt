@@ -1,0 +1,36 @@
+=== QA: train ===
+shape: (568310, 64)
+
+Top nulos:
+porc_pago_trend_3m              568310
+meses_desde_ultimo_pago         568310
+ratio_pago_cuota                568310
+porc_pago_m3                    568310
+porc_pago_m6                    568310
+cnt_mes_con_pago_m3             568310
+cnt_mes_con_pago_m6             568310
+meses_desde_promesa_cumplida    561559
+nivel_academico                 554413
+estado_civil                    540652
+ocup                            539998
+ratio_pasivo_activo             539839
+edad_cli                        539247
+subsegm                         539151
+segm                            538276
+tot_pasivos                     538276
+tot_activos                     538276
+total_ing                       538276
+log_ingresos                    538276
+region_of                       538276
+meses_desde_acuerdo             518322
+cant_gestiones_t                446960
+meses_desde_gestion             446475
+meses_desde_rpc                 445956
+prob_auto_cura                  443606
+prob_propension                 443606
+prob_alrt_temprana              443606
+ratio_vencido_saldo             443593
+ratio_saldo_oblig               443577
+vlr_obligacion                  443574
+
+Duplicados en id: 167503

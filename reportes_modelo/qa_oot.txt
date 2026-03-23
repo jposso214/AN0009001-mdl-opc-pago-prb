@@ -1,0 +1,36 @@
+=== QA: oot ===
+shape: (112558, 62)
+
+Top nulos:
+cnt_mes_con_pago_m6             112558
+cnt_mes_con_pago_m3             112558
+meses_desde_ultimo_pago         112558
+ratio_pago_cuota                112558
+porc_pago_trend_3m              112558
+porc_pago_m3                    112558
+porc_pago_m6                    112558
+meses_desde_promesa_cumplida    109757
+nivel_academico                 109629
+estado_civil                    106328
+ocup                            106177
+ratio_pasivo_activo             106086
+edad_cli                        105988
+subsegm                         105946
+region_of                       105750
+segm                            105750
+tot_pasivos                     105750
+tot_activos                     105750
+total_ing                       105750
+log_ingresos                    105750
+meses_desde_acuerdo              99053
+cant_gestiones_t                 84272
+meses_desde_rpc                  83966
+meses_desde_gestion              83965
+ratio_vencido_saldo              83521
+prob_alrt_temprana               83514
+prob_auto_cura                   83514
+prob_propension                  83514
+desc_alternativa1                83509
+desc_alternativa2                83509
+
+Duplicados en id: 9

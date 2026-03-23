@@ -1,0 +1,4 @@
+include src/an0009001_mdl_opc_pago_prb/static/*.json
+include src/an0009001_mdl_opc_pago_prb/static/sql/ExtractTransformLoad/*.sql
+include versioneer.py
+include src/an0009001_mdl_opc_pago_prb/_version.py

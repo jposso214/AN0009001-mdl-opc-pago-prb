@@ -1,0 +1,78 @@
+{
+  "global": {
+    "dsn": "IMPALA_PROD",
+    "parametros_lz": {
+      "prefijo": "op_pag_",
+      "zona_procesamiento": "proceso_vspc_canales",
+      "in_oozie": "resultados.reporte_flujos_oozie",
+
+      "project_root": "C:/Fricciones/AN0009001-mdl-opc-pago-prb",
+      "static_dir": "src/an0009001_mdl_opc_pago_prb/static",
+      "sql_dir": "src/an0009001_mdl_opc_pago_prb/static/sql/ExtractTransformLoad",
+      "model_script": "src/an0009001_mdl_opc_pago_prb/modelo_opc_pago_v2.py",
+
+      "sparky_user": "jposso",
+      "sparky_dsn": "IMPALA_PROD",
+      "impala_dsn_odbc": "DSN=IMPALA_PROD",
+
+      "encoding": "utf-8",
+      "sep": ",",
+      "fail_fast": true,
+      "log_level": "INFO"
+    },
+
+    "inputs": [
+      {
+        "path": "src/an0009001_mdl_opc_pago_prb/static/prueba_op_base_pivot_var_rpta_alt_enmascarado_trtest.csv",
+        "target_table": "proceso.base_label_tr"
+      },
+      {
+        "path": "src/an0009001_mdl_opc_pago_prb/static/prueba_op_base_pivot_var_rpta_alt_enmascarado_oot.csv",
+        "target_table": "proceso.oot_ids_202401"
+      },
+      {
+        "path": "src/an0009001_mdl_opc_pago_prb/static/prueba_op_probabilidad_oblig_base_hist_enmascarado_completa.csv",
+        "target_table": "proceso.scores_cobr_hist"
+      },
+      {
+        "path": "src/an0009001_mdl_opc_pago_prb/static/prueba_op_master_customer_data_enmascarado_completa.csv",
+        "target_table": "proceso.mdm_cliente_hist"
+      },
+      {
+        "path": "src/an0009001_mdl_opc_pago_prb/static/prueba_op_maestra_cuotas_pagos_mes_hist_enmascarado_completa.csv",
+        "target_table": "proceso.pagos_hist"
+      }
+    ],
+
+    "sql_files": [
+      "src/an0009001_mdl_opc_pago_prb/static/sql/ExtractTransformLoad/01_Dataset_entrenamiento_validación.sql",
+      "src/an0009001_mdl_opc_pago_prb/static/sql/ExtractTransformLoad/02_Dataset_oot.sql"
+    ],
+
+    "model": {
+      "run": true,
+      "python_exec": "",
+      "args": []
+    }
+  },
+
+  
+  "ExtractTransformLoad": {
+    "tareas": [
+      { "nombre": "borrar_tablas",  "kwargs": {
+          "tablas": [
+            "proceso.base_label_tr",
+            "proceso.oot_ids_202401",
+            "proceso.scores_cobr_hist",
+            "proceso.mdm_cliente_hist",
+            "proceso.pagos_hist",
+            "proceso_vspc_canales.oot_202401_fx_202312",
+            "proceso_vspc_canales.train_fx_t_label_t1"
+          ]
+      }},
+      { "nombre": "cargar_insumos", "kwargs": [] },
+      { "nombre": "ejecutar_sqls",  "kwargs": [] },
+      { "nombre": "ejecutar_modelo","kwargs": [] }
+    ]
+  }
+}
